@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+credentials.json
+token.json
+*.key
+
+# Local agent / tooling state
+.claude/
+
+# Disposable intermediates (project convention: .tmp is regenerated as needed)
+.tmp/
+
+# Large ML artifacts — checkpoints & videos live on Google Drive/Colab, not in git
+*.safetensors
+*.mp4
+*.zip
+outputs/**/checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
