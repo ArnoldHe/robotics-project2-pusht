@@ -466,4 +466,25 @@ Study Guide) remain the text-only companions.
 
 ---
 
+## 2026-08-25 — 80k results: prediction partly confirmed
+
+Evaluated the 80k checkpoint (same protocol: 50 episodes, seed 1000).
+
+| Checkpoint | Success | Avg cov | Median cov | Total-fail (<0.3) |
+|---|---|---|---|---|
+| 40k | 18% | 0.623 | 0.658 | 13 |
+| 80k | 24% | 0.669 | 0.736 | 11 |
+| ref 500k | 48% | 0.924 | 1.000 | 2 |
+
+**Prediction test (we forecast: more training rescues 'totally lost' episodes first).**
+- Supported: of the 13 episodes the 40k model totally failed, **8 climbed out** of the <0.3 band at 80k; median coverage rose 0.658 -> 0.736.
+- Nuance: noisy. 5 episodes that succeeded at 40k regressed at 80k, so net total-failures fell only 13 -> 11 and success rose 18% -> 24%. Expected churn for a single run at 50-episode resolution (±14pp). Good lesson on eval noise — real trends want multiple seeds or a wider step gap (200k).
+- Near-miss ceiling flat (consistent with it being a data/threshold limit, not compute).
+
+Updated: results table (`.tmp/evaluation_results.md`), figures (fig1/fig3), the compute curve (fig4 now has real 40k+80k points), and the report draft (`reports/Project2_Report_Draft.docx`) — 80k row, 80k bucket column, prediction-test paragraph. 80k eval + videos preserved in `.tmp/colab_results_80k/`.
+
+**Next:** continue training 80k -> 200k; evaluate 200k to complete the curve.
+
+---
+
 *(Next entries will be appended below as the project advances.)*
