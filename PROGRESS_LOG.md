@@ -487,4 +487,27 @@ Updated: results table (`.tmp/evaluation_results.md`), figures (fig1/fig3), the 
 
 ---
 
+## 2026-08-27 — 120k results: a plateau, and a vivid noise lesson
+
+Evaluated the 120k checkpoint (same protocol).
+
+| Checkpoint | Success | Avg cov | Median cov | Total-fail |
+|---|---|---|---|---|
+| 40k | 18% | 0.623 | 0.658 | 13 |
+| 80k | 24% | 0.669 | 0.736 | 11 |
+| 120k | 24% | 0.665 | 0.839 | 11 |
+| ref 500k | 48% | 0.924 | 1.000 | 2 |
+
+**Two findings:**
+1. **Headline plateau 80k -> 120k.** Success flat (24% -> 24%), avg coverage flat (0.669 -> 0.665), buckets nearly frozen. BUT **median coverage kept rising** (0.736 -> 0.839): the typical episode improves even as the success count stalls, because the mean/success are held down by the persistent total-failure tail + near-miss ceiling.
+2. **Evaluation noise made concrete.** 80k and 120k score identically (both 12/50) but **disagree on 16 of 50 episodes** (8 solved->failed, 8 failed->solved, net zero). Even the 'totally lost' set churns while its count stays 11. Direct evidence that <~15pp differences at n=50 can't be trusted — and that the earlier 40k->80k "gain" is only weakly established. The trustworthy comparisons are the wide gaps (to 200k, to the reference).
+
+This validated the earlier call that a 120k eval would be "muddy" — but it turned into a genuinely useful result for the report's methodology/limitations section (why single-seed, 50-episode numbers need caution; cf. Agarwal et al. 2021).
+
+Updated: results table, figures, compute curve (3 real points, visible plateau), report draft (120k row + column, new noise paragraph). 120k eval/videos in `.tmp/colab_results_120k/`.
+
+**Next:** finish training 120k -> 200k; eval 200k for the clean wide-gap comparison.
+
+---
+
 *(Next entries will be appended below as the project advances.)*
